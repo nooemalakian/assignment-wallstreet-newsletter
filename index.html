@@ -1,0 +1,798 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wall Street Two Weeks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one left-aligned column. Intro, index cards, compact chart with a fixed day card, then events, standout companies, glossary, method and sources. */
+:root {
+  --bg: #0b0b0b; --surface: #191919; --fg: #efefef; --muted: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --pos: #53c556; --pos-bg: rgba(83, 197, 86, 0.14);
+  --neg: #f0716f; --neg-bg: rgba(240, 113, 111, 0.14);
+  --r: 10px;
+  --a-violet: #a898f2; --a-amber: #e3b04b; --a-sky: #74b9f0; --a-rose: #e59ab8;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f9f9f9; --surface: #ffffff; --fg: #191919; --muted: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11, 11, 11, 0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --pos: #006c10; --pos-bg: rgba(0, 108, 16, 0.10);
+  --neg: #c0343a; --neg-bg: rgba(192, 52, 58, 0.10);
+  --a-violet: #6a4ce2; --a-amber: #a86f00; --a-sky: #1f7ab8; --a-rose: #c2457a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 24px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); flex: none; }
+.seg button { font: inherit; width: 30px; height: 26px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.seg button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:not([aria-pressed="true"]):hover { color: var(--fg); }
+.ctl { display: flex; align-items: center; gap: 8px; flex: none; }
+.seg.lang button { width: auto; padding: 0 9px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+.seg button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
+section > h2, .hd { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.hd { display: flex; align-items: center; gap: 10px; }
+.ico { --c: var(--muted); flex: none; width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
+.ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.sm { width: 28px; height: 28px; border-radius: 8px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 8px 28px; align-items: center; }
+.arc { width: 100%; height: auto; display: block; }
+.arc text { font-family: var(--font-body); font-size: 10px; fill: var(--muted); }
+.arc text.k { fill: var(--fg); font-weight: 600; }
+.spot-card { border-top: 2px solid color-mix(in srgb, var(--c) 70%, transparent); }
+.spot-head { display: flex; align-items: center; gap: 10px; }
+.spot-head .spot-top { flex: 1; }
+.card.guide { border-top: 2px solid color-mix(in srgb, var(--a-sky) 70%, transparent); }
+.card.guide .card-head { color: var(--a-sky); }
+.sec { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.sec-intro { max-width: 65ch; }
+
+/* Shared container look: 1px border, one radius */
+.card, .panel, .spot-card, .gl, .box, .ph { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+
+/* Change pills (soft red / soft green) */
+.pct { display: inline-block; padding: 1px 7px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+.pct.pos { color: var(--pos); background: var(--pos-bg); }
+.pct.neg { color: var(--neg); background: var(--neg-bg); }
+.tx-pos { color: var(--pos); font-weight: 500; }
+.tx-neg { color: var(--neg); font-weight: 500; }
+
+/* Top */
+.top { display: flex; flex-direction: column; gap: 10px; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+.tldr { max-width: 65ch; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+.tldr p:first-child { font-size: 19px; font-weight: 500; line-height: 1.45; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.guide { justify-content: flex-start; }
+.gd { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.4; }
+.gd .sw { margin-top: 4px; }
+.card { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.card-head { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; display: inline-block; }
+.figure { font-family: var(--font-head); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; }
+.chg { font-size: 15px; }
+.what { font-size: 13px; border-top: 1px solid var(--border); padding-top: 6px; }
+
+/* Chart section (kept compact so chart + day card fit on one screen) */
+.chart-sec { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.panel { padding: 12px 16px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; margin-bottom: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.legend i { width: 18px; height: 2px; border-radius: 1px; display: inline-block; }
+.legend em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+#chart { width: 100%; touch-action: pan-y; cursor: crosshair; }
+#chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+#chart text { font-family: var(--font-body); font-size: 11px; fill: var(--muted); }
+#chart text.sel { fill: var(--fg); font-weight: 600; }
+#chart text.lbl { fill: var(--fg); font-weight: 500; }
+.axis-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.chips { display: flex; flex-wrap: nowrap; gap: 4px; margin-top: 6px; }
+.chip { font: inherit; font-size: 13px; line-height: 1.15; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; flex: 1 1 0; min-width: 0; }
+.chip small { font-size: 11px; color: var(--muted); }
+.chip:hover { border-color: var(--axis); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip[aria-pressed="true"] small { color: var(--bg); opacity: 0.75; }
+.chip.off { cursor: default; border-style: dashed; color: var(--muted); }
+.chip:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+
+.detail { display: flex; flex-direction: column; gap: 6px; }
+.detail-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.detail-head h3 { font-size: 19px; font-weight: 600; }
+.tag { font-size: 12px; color: var(--muted); }
+.note { max-width: 70ch; font-size: 14px; line-height: 1.5; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 10px 4px 0; border-top: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-top: 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+tbody th { font-weight: 500; }
+td.nm { display: flex; align-items: center; gap: 8px; }
+tr.muted th, tr.muted td { color: var(--muted); background: var(--bg); font-size: 13px; }
+tr.muted td { text-align: center; }
+.short { display: none; }
+
+details.fold { margin-top: 4px; }
+summary { cursor: pointer; font-size: 14px; font-weight: 500; }
+details.fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); font-weight: 600; user-select: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(-45deg); transition: transform 0.15s; flex: none; }
+details.fold[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+details.fold > summary:hover { border-color: var(--axis); background: var(--grid); }
+details .scroll { margin-top: 10px; }
+
+/* Events */
+.events { list-style: none; padding: 0; margin: 0; }
+.tl { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 22px; padding-bottom: 16px; }
+.tl:last-child { padding-bottom: 0; }
+.tl::before { content: ""; position: absolute; left: 112px; top: 8px; bottom: -8px; width: 1px; background: var(--axis); }
+.tl:last-child::before { display: none; }
+.tl::after { content: ""; position: absolute; left: 107px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--neg); border: 2px solid var(--bg); box-sizing: border-box; box-shadow: 0 0 0 1px var(--neg); }
+.tl.up::after { background: var(--pos); box-shadow: 0 0 0 1px var(--pos); }
+.ev-date { font-family: var(--font-head); font-weight: 700; font-size: 16px; line-height: 1.3; text-align: right; }
+.ev-date small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 11px; line-height: 1.3; color: var(--muted); margin-top: 1px; }
+.ev-body { padding-left: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ev-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ev-top h3 { font-size: 16px; font-weight: 600; }
+.dir { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--neg); background: var(--neg-bg); }
+.up .dir { color: var(--pos); background: var(--pos-bg); }
+.metric { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-variant-numeric: tabular-nums; }
+.ev-body p { color: var(--fg); }
+.cites { font-size: 12px; color: var(--muted); }
+.cite { text-decoration: none; color: var(--muted); padding: 0 2px; border-radius: 4px; }
+.cite:hover { color: var(--fg); text-decoration: underline; }
+
+/* Spotlight */
+.spot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.spot-card { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.spot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spot-top h3 { font-size: 16px; font-weight: 600; }
+.badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; background: var(--grid); color: var(--fg); white-space: nowrap; }
+.badge.pos { color: var(--pos); background: var(--pos-bg); }
+.badge.neg { color: var(--neg); background: var(--neg-bg); }
+.spot-fig { font-family: var(--font-head); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; }
+.spot-fig.pos { color: var(--pos); }
+.spot-fig.neg { color: var(--neg); }
+
+/* Glossary, method, sources */
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 0; }
+.gl { padding: 10px 14px; background: var(--bg); }
+.gl dt { font-weight: 600; font-size: 14px; }
+.gl dd { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.box { padding: 16px 18px; }
+.method { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; max-width: 75ch; }
+.refs { margin: 12px 0 0; padding-left: 28px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.refs li { padding: 2px 6px; border-radius: 6px; }
+.refs li.flash { background: var(--grid); }
+.refs a { font-weight: 500; }
+.refs .u { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.disc { font-size: 13px; color: var(--muted); max-width: 75ch; }
+.disc strong { color: var(--fg); }
+
+@media (max-width: 700px) { .hero { grid-template-columns: minmax(0, 1fr); } .arc { max-width: 300px; } }
+@media (max-width: 560px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .spot { grid-template-columns: minmax(0, 1fr); }
+  .tl { grid-template-columns: 74px minmax(0, 1fr); gap: 0 18px; }
+  .tl::before { left: 92px; }
+  .tl::after { left: 87px; }
+  .ev-date { font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  .chip { font-size: 12px; padding: 3px 0; }
+  .chip small { font-size: 9px; }
+  .chips { gap: 2px; }
+  .full { display: none; }
+  .short { display: inline; }
+  .detail table { font-size: 12px; }
+  .detail th, .detail td { padding: 4px 6px 4px 0; }
+  .detail td.nm { gap: 5px; }
+  .detail .pct { padding: 1px 4px; border-radius: 5px; }
+  .detail thead th { font-size: 11px; }
+  .panel { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 480px) {
+  #alltable { font-size: 12px; }
+  #alltable th, #alltable td { padding: 4px 6px 4px 0; }
+  #alltable th:first-child, #alltable tr.muted td { white-space: normal; }
+  #alltable .pct { padding: 1px 4px; border-radius: 5px; font-size: 11px; }
+  .bar { align-items: flex-start; }
+  .bar .eyebrow { min-width: 0; padding-top: 6px; }
+}
+@media (max-width: 380px) {
+  #alltable { font-size: 11.5px; }
+  #alltable th, #alltable td { padding-right: 4px; }
+  .detail table { font-size: 11.5px; }
+  .detail th, .detail td { padding-right: 4px; }
+  .detail .pct { font-size: 11px; padding: 1px 3px; }
+  .detail td.nm .sw { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .chip, .refs li { transition: background 0.12s, border-color 0.12s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="bar"><div class="eyebrow" data-i="eyebrow">U.S. stock market · Nov 13–27, 2026</div>
+      <div class="ctl"><div class="seg lang" role="group" aria-label="Language" data-ia="langAria"><button type="button" id="lg-en" aria-pressed="true" lang="en">EN</button><button type="button" id="lg-es" aria-pressed="false" lang="es">ES</button></div>
+      <div class="seg" role="group" aria-label="Color theme" data-ia="themeAria"><button type="button" id="th-light" aria-pressed="false" aria-label="Light theme" title="Light" data-ia="themeLight" data-it="themeLightT"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" id="th-dark" aria-pressed="true" aria-label="Dark theme" title="Dark" data-ia="themeDark" data-it="themeDarkT"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button></div></div></div>
+    <div class="hero"><div class="hero-text" style="display:flex;flex-direction:column;gap:10px">
+    <h1 data-i="h1">Two weeks on Wall Street</h1>
+    <div class="tldr">
+      <p data-i="tl1">U.S. stocks fell hard over these two weeks, then bounced most of the way back.</p>
+      <p data-i="tl2">Prices slid from Nov 13 to Nov 20 because investors worried that the huge spending on AI won't earn enough to pay for itself. On Nov 23, Nvidia, the leading AI chip company, brought back its boss and stocks jumped. By Nov 27, all three main indexes were still roughly 3% to 4% below where they started.</p>
+    </div>
+    </div>
+    <svg class="arc" viewBox="0 0 250 96" data-ia="arcAria" role="img" aria-label="Sketch of the two weeks: stocks slid from Nov 13 to a low on Nov 20, then rebounded by Nov 27, ending below the start.">
+        <line x1="10" x2="240" y1="20" y2="20" style="stroke:var(--axis)" stroke-width="1" stroke-dasharray="3 4"/>
+        <path d="M10 20 C 52 24, 82 64, 118 72" fill="none" style="stroke:var(--neg)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M118 72 C 150 76, 178 40, 236 33" fill="none" style="stroke:var(--pos)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="10" cy="20" r="4.5" style="fill:var(--fg);stroke:var(--bg)" stroke-width="2"/>
+        <circle cx="118" cy="72" r="5" style="fill:var(--neg);stroke:var(--bg)" stroke-width="2"/>
+        <circle cx="236" cy="33" r="5" style="fill:var(--pos);stroke:var(--bg)" stroke-width="2"/>
+        <text x="10" y="11" class="k" data-i="arc13">Nov 13</text><text x="118" y="90" text-anchor="middle" class="k" data-i="arcLow">Nov 20 low</text><text x="240" y="52" text-anchor="end" class="k" data-i="arc27">Nov 27</text>
+        <text x="28" y="62" style="fill:var(--neg)" data-i="arcSlide">slide</text><text x="176" y="76" style="fill:var(--pos)" data-i="arcRebound">rebound</text>
+      </svg>
+    </div>
+  </header>
+
+  <section aria-label="Index summary">
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="chart-sec" aria-labelledby="ch-title">
+    <div>
+      <h2 id="ch-title" class="hd"><span class="ico " style="--c:var(--a-sky)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/></svg></span><span data-i="hChart">How each index moved</span></h2>
+      <p class="sub" style="margin-top:4px" data-i="chartSub">Hover over the chart or tap a date to see that day's closing numbers.</p>
+    </div>
+    <div class="panel">
+      <div class="legend" id="legend"></div>
+      <div id="chart"></div>
+      <div class="axis-note" data-i="axisNote">0% is each index's Nov 13 close (values above). Trading days only; Nov 26 was Thanksgiving, markets closed.</div>
+      <div class="chips" id="chips" role="group" aria-label="Pick a day" data-ia="chipsAria"></div>
+    </div>
+    <div class="panel detail" id="detail" aria-live="polite"></div>
+    <details class="fold">
+      <summary data-i="tableSum">See all closing values in a table</summary>
+      <div class="scroll"><table id="alltable"></table></div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="ev-title">
+    <h2 id="ev-title" class="hd"><span class="ico " style="--c:var(--a-violet)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10"/><path d="M11 5h9M11 19h9"/></svg></span><span data-i="hEv">What moved the market</span></h2>
+    <p class="sub sec-intro" data-i="evSub">Four events, in order. Bracketed numbers point to the sources at the bottom.</p>
+    <ol class="events" id="events"></ol>
+  </section>
+
+  <section class="sec" aria-labelledby="sp-title">
+    <h2 id="sp-title" class="hd"><span class="ico " style="--c:var(--a-amber)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span data-i="hSp">Who stood out</span></h2>
+    <p class="sub sec-intro" data-i="spSub">Four companies and sectors that made the biggest news during these two weeks.</p>
+    <div class="spot" id="spot"></div>
+  </section>
+
+
+  <p class="sub" data-ih="method"><strong style="color:var(--fg)">How the numbers were built:</strong> closing values come from the public pages listed under Sources; “Since Nov 13” is each close divided by the Nov 13 close, minus 1, and where sources disagreed we used the figure matching the Associated Press numbers and the arithmetic.</p>
+
+  <section class="sec" aria-labelledby="so-title">
+    <h2 id="so-title" class="hd"><span class="ico " style="--c:var(--muted)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span><span data-i="hSrc">Sources</span></h2>
+    <div class="box">
+      <details id="refs-details">
+        <summary id="refs-sum">Show all sources</summary>
+        <ol class="refs" id="refs"></ol>
+      </details>
+    </div>
+  </section>
+
+  <p class="disc" data-ih="disc"><strong>Built with Claude for informational purposes only. This is not financial advice.</strong></p>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, bl = document.getElementById('th-light'), bd = document.getElementById('th-dark');
+  function setTheme(t, save) {
+    root.setAttribute('data-theme', t);
+    bl.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    bd.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('ws-theme', t); } catch (e) {} }
+  }
+  var saved = null; try { saved = localStorage.getItem('ws-theme'); } catch (e) {}
+  setTheme(saved === 'light' ? 'light' : 'dark', false);
+  bl.addEventListener('click', function () { setTheme('light', true); });
+  bd.addEventListener('click', function () { setTheme('dark', true); });
+})();
+(function () {
+
+  // ---- Translations: one dictionary, { en, es } ----
+  var I18N = {
+    en: {
+      title: 'Wall Street Two Weeks',
+      ui: {
+        eyebrow: 'U.S. stock market · Nov 13–27, 2026',
+        h1: 'Two weeks on Wall Street',
+        tl1: 'U.S. stocks fell hard over these two weeks, then bounced most of the way back.',
+        tl2: 'Prices slid from Nov 13 to Nov 20 because investors worried that the huge spending on AI won’t earn enough to pay for itself. On Nov 23, Nvidia, the leading AI chip company, brought back its boss and stocks jumped. By Nov 27, all three main indexes were still roughly 3% to 4% below where they started.',
+        arcAria: 'Sketch of the two weeks: stocks slid from Nov 13 to a low on Nov 20, then rebounded by Nov 27, ending below the start.',
+        arc13: 'Nov 13', arcLow: 'Nov 20 low', arc27: 'Nov 27', arcSlide: 'slide', arcRebound: 'rebound',
+        hChart: 'How each index moved',
+        chartSub: 'Hover over the chart or tap a date to see that day’s closing numbers.',
+        axisNote: '0% is each index’s Nov 13 close (values above). Trading days only; Nov 26 was Thanksgiving, markets closed.',
+        chipsAria: 'Pick a day',
+        chartAria: 'Line chart of percent change since Nov 13 for the S&P 500, Dow and Nasdaq. Use the day buttons or the table for exact values.',
+        closed: 'Closed',
+        tableSum: 'See all closing values in a table',
+        hEv: 'What moved the market',
+        evSub: 'Four events, in order. Bracketed numbers point to the sources at the bottom.',
+        hSp: 'Who stood out',
+        spSub: 'Four companies and sectors that made the biggest news during these two weeks.',
+        method: '<strong style="color:var(--fg)">How the numbers were built:</strong> closing values come from the public pages listed under Sources; “Since Nov 13” is each close divided by the Nov 13 close, minus 1, and where sources disagreed we used the figure matching the Associated Press numbers and the arithmetic.',
+        hSrc: 'Sources',
+        srcShow: 'Show all {n} sources', srcHide: 'Hide all {n} sources',
+        disc: '<strong>Built with Claude for informational purposes only. This is not financial advice.</strong>',
+        themeAria: 'Color theme', themeLight: 'Light theme', themeDark: 'Dark theme', themeLightT: 'Light', themeDarkT: 'Dark',
+        langAria: 'Language',
+        guide: 'Index guide',
+        closeOn: 'Close on Nov 27', since: 'since Nov 13', lowA: 'Lowest close: ', lowB: ' on Nov 20 (',
+        tagClosed: 'Markets closed', tagHalf: 'Half day', tagClose: 'Closing values',
+        thIndex: 'Index', thClose: 'Close', thDay: 'Day', thSince: 'Since Nov 13',
+        thDate: 'Date', weekend: 'Weekend, market closed', thanks: 'Closed for Thanksgiving',
+        wk1: 'Sat–Sun, Nov 14–15', wk2: 'Sat–Sun, Nov 21–22', total: 'Change, Nov 13 to Nov 27',
+        srcLabel: 'Sources:', srcAria: 'Source'
+      },
+      wd: { Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri' },
+      date: function (n) { return 'Nov ' + n; },
+      idx: [
+        { name: 'S&P 500', short: 'S&P 500', g: 'S&P 500', line: '500 of the biggest U.S. companies; the broad market gauge.' },
+        { name: 'Dow Jones', short: 'Dow', g: 'Dow Jones', line: '30 large, well-known U.S. companies; the headline number.' },
+        { name: 'Nasdaq Composite', short: 'Nasdaq', g: 'Nasdaq', line: 'Thousands of stocks, heavy on technology.' }
+      ],
+      notes: [
+        'Tech stocks dragged the Nasdaq down 0.9% while the Dow edged up. A day earlier, Nvidia’s CEO Jensen Huang had resigned. Even so, the S&P 500 finished the week up 2.5%.',
+        'Nvidia led another sell-off in tech stocks. The Nasdaq lost 2.5% and the Dow fell 739 points.',
+        'Worries grew that huge AI spending won’t pay off. The Dow dropped 848 points, and the S&P 500 fell for a fourth day in a row, to its lowest level since July.',
+        'A mixed day. The Dow lost 561 points and the S&P 500 slipped for a fifth straight day, while the Nasdaq edged up 0.4%.',
+        'Anthropic’s stock market debut didn’t help. AI stocks kept falling, and more than 90% of the companies in the S&P 500 lost ground. It was the S&P 500’s sixth drop in a row, the longest streak since 2024.',
+        'The worst day of the stretch. A big AI sell-off sent the Dow down nearly 950 points, the S&P 500 down 3.7% and the Nasdaq down 5.28%. The Dow and S&P 500 ended more than 10% below their recent record highs.',
+        'Nvidia brought Jensen Huang back as CEO and its shares jumped 31%. The Nasdaq rose 6.51% and the S&P 500 rose 4.73%, their best day since April 2025. The Dow gained about 1,448 points.',
+        'The AI rebound faded. Nvidia gave back about 6% and Anthropic’s stock fell below its $83 starting price, pulling the S&P 500 down 0.5% and the Nasdaq down 1.48%. The Dow rose 0.85% and closed above 50,000.',
+        'A wild day before the holiday. The Dow was down more than 1,100 points early, then recovered to finish up 0.33%. Hotter-than-expected inflation data and new tariff proposals added to the early worry.',
+        'U.S. markets were closed for Thanksgiving.',
+        'A half day, with markets closing at 1 p.m. Stocks rose as investors returned to AI stocks that had fallen hard. Changes below are measured from Nov 25. The S&P 500 gained 5.6% over the week, its best week since April 2025.'
+      ],
+      events: [
+        { date: 'Nov 12', sub: 'day before chart', title: 'Nvidia’s boss quit', dir: 'Pressure', metric: 'Nvidia −14%, then won back about half',
+          line: 'CEO Jensen Huang resigned, and doubts about the AI leader spread to AI stocks in general.' },
+        { date: 'Nov 16–17', title: 'Doubts about AI spending', dir: 'Pressure', metric: 'Dow −848 points (Nov 17)',
+          line: 'Investors questioned whether huge AI spending will pay off, and rising prices raised rate-hike worries.' },
+        { date: 'Nov 19–20', title: 'Losing streak becomes a crash', dir: 'Sharp drop', metric: 'Nasdaq −5.28% (Nov 20)',
+          line: 'AI worries spread to almost the whole market, pushing the Dow and S&P 500 into a 10%+ “correction”.' },
+        { date: 'Nov 23–27', title: 'Nvidia brings its boss back', dir: 'Rebound', metric: 'Nvidia +31% (Nov 23)',
+          line: 'Huang’s return sent investors back into beaten-down AI stocks, though the S&P 500 still ended below Nov 13.' }
+      ],
+      spot: [
+        { name: 'Nvidia', badge: 'Biggest winner', fig: '+31.48%', figNote: 'on Nov 23, its best day since 2003',
+          text: 'Added about $952 billion in value in one day when Huang returned. Gave back 5.86% on Nov 24.' },
+        { name: 'Chipmakers', badge: 'Wild swings', fig: '−7.9%', figNote: 'chip index on Nov 24',
+          text: 'Chip index fell 5.3% on Nov 16; Micron jumped 19.0% on Nov 23.' },
+        { name: 'Anthropic', badge: 'Below its start price', fig: '$81.90', figNote: 'close on Nov 24; first sold at $83',
+          text: 'Began trading Nov 19, slid below $83 on Nov 24, then jumped nearly 11% on Nov 27.' },
+        { name: 'Big retailers', badge: 'Winners away from AI', fig: '+19.7%', figNote: 'Abercrombie & Fitch, after results',
+          text: 'Dollar Tree +11.2% and Dick’s +14.6% after profits beat expectations.' }
+      ],
+      refs: null
+    },
+    es: {
+      title: 'Wall Street en dos semanas',
+      ui: {
+        eyebrow: 'Mercado bursátil de EE. UU. · 13–27 de nov de 2026',
+        h1: 'Dos semanas en Wall Street',
+        tl1: 'Las acciones de EE. UU. cayeron con fuerza en estas dos semanas y luego rebotaron buena parte de lo perdido.',
+        tl2: 'Los precios bajaron del 13 al 20 de nov porque los inversores temían que el enorme gasto en inteligencia artificial (IA) no genere ganancias suficientes para compensarlo. El 23 de nov, Nvidia, la empresa líder en chips de IA, repuso a su director ejecutivo y las acciones se dispararon. Al 27 de nov, los tres índices principales seguían entre 3% y 4% por debajo de su punto de partida.',
+        arcAria: 'Esquema de las dos semanas: las acciones cayeron desde el 13 de nov hasta un mínimo el 20 de nov y luego rebotaron hasta el 27 de nov, sin llegar al punto de partida.',
+        arc13: '13 nov', arcLow: 'Mín. 20 nov', arc27: '27 nov', arcSlide: 'caída', arcRebound: 'rebote',
+        hChart: 'Cómo se movió cada índice',
+        chartSub: 'Pasa el cursor sobre el gráfico o toca una fecha para ver los valores de cierre de ese día.',
+        axisNote: '0% es el cierre del 13 de nov de cada índice (valores arriba). Solo días de operación; el 26 de nov fue Acción de Gracias y los mercados estuvieron cerrados.',
+        chipsAria: 'Elige un día',
+        chartAria: 'Gráfico de líneas del cambio porcentual desde el 13 de nov para el S&P 500, el Dow y el Nasdaq. Usa los botones de día o la tabla para ver los valores exactos.',
+        closed: 'Cerrado',
+        tableSum: 'Ver todos los valores de cierre en una tabla',
+        hEv: 'Qué movió al mercado',
+        evSub: 'Cuatro hechos, en orden. Los números entre corchetes remiten a las fuentes al final.',
+        hSp: 'Quiénes destacaron',
+        spSub: 'Cuatro empresas y sectores que fueron noticia durante estas dos semanas.',
+        method: '<strong style="color:var(--fg)">Cómo se armaron los números:</strong> los valores de cierre provienen de las páginas públicas listadas en Fuentes; “Desde el 13 de nov” es cada cierre dividido por el cierre del 13 de nov, menos 1, y cuando las fuentes diferían usamos la cifra que coincidía con los números de Associated Press y con la aritmética.',
+        hSrc: 'Fuentes',
+        srcShow: 'Mostrar las {n} fuentes', srcHide: 'Ocultar las {n} fuentes',
+        disc: '<strong>Creado con Claude solo con fines informativos. Esto no es asesoramiento financiero.</strong>',
+        themeAria: 'Tema de color', themeLight: 'Tema claro', themeDark: 'Tema oscuro', themeLightT: 'Claro', themeDarkT: 'Oscuro',
+        langAria: 'Idioma',
+        guide: 'Guía de índices',
+        closeOn: 'Cierre del 27 de nov', since: 'desde el 13 de nov', lowA: 'Cierre más bajo: ', lowB: ' el 20 de nov (',
+        tagClosed: 'Mercados cerrados', tagHalf: 'Media jornada', tagClose: 'Valores de cierre',
+        thIndex: 'Índice', thClose: 'Cierre', thDay: 'Día', thSince: 'Desde 13 nov',
+        thDate: 'Fecha', weekend: 'Fin de semana, mercado cerrado', thanks: 'Cerrado por Acción de Gracias',
+        wk1: 'Sáb–Dom, 14–15 nov', wk2: 'Sáb–Dom, 21–22 nov', total: 'Variación del 13 al 27 de nov',
+        srcLabel: 'Fuentes:', srcAria: 'Fuente'
+      },
+      wd: { Mon: 'lun', Tue: 'mar', Wed: 'mié', Thu: 'jue', Fri: 'vie' },
+      date: function (n) { return n + ' nov'; },
+      idx: [
+        { name: 'S&P 500', short: 'S&P 500', g: 'S&P 500', line: '500 de las mayores empresas de EE. UU.; el indicador general del mercado.' },
+        { name: 'Dow Jones', short: 'Dow', g: 'Dow Jones', line: '30 empresas grandes y conocidas de EE. UU.; la cifra que más aparece en los titulares.' },
+        { name: 'Nasdaq Composite', short: 'Nasdaq', g: 'Nasdaq', line: 'Miles de acciones, con mucho peso tecnológico.' }
+      ],
+      notes: [
+        'Las tecnológicas arrastraron al Nasdaq, que cayó 0.9%, mientras el Dow subió levemente. Un día antes había renunciado Jensen Huang, el director ejecutivo de Nvidia. Aun así, el S&P 500 cerró la semana con una suba de 2.5%.',
+        'Nvidia encabezó otra ola de ventas en acciones tecnológicas. El Nasdaq perdió 2.5% y el Dow cayó 739 puntos.',
+        'Crecieron los temores de que el enorme gasto en IA no dé resultado. El Dow cayó 848 puntos y el S&P 500 bajó por cuarto día seguido, hasta su nivel más bajo desde julio.',
+        'Una jornada mixta. El Dow perdió 561 puntos y el S&P 500 retrocedió por quinto día consecutivo, mientras el Nasdaq subió 0.4%.',
+        'El debut bursátil de Anthropic no ayudó. Las acciones de IA siguieron cayendo y más del 90% de las empresas del S&P 500 perdieron terreno. Fue la sexta baja seguida del S&P 500, la racha más larga desde 2024.',
+        'El peor día del período. Una fuerte venta de acciones de IA hizo caer al Dow casi 950 puntos, al S&P 500 un 3.7% y al Nasdaq un 5.28%. El Dow y el S&P 500 terminaron más de 10% por debajo de sus máximos históricos recientes.',
+        'Nvidia volvió a nombrar a Jensen Huang como director ejecutivo y sus acciones saltaron 31%. El Nasdaq subió 6.51% y el S&P 500 4.73%, su mejor día desde abril de 2025. El Dow ganó unos 1,448 puntos.',
+        'El rebote de la IA se debilitó. Nvidia devolvió cerca de 6% y la acción de Anthropic cayó por debajo de su precio inicial de $83, lo que llevó al S&P 500 a bajar 0.5% y al Nasdaq 1.48%. El Dow subió 0.85% y cerró por encima de 50,000.',
+        'Una jornada agitada antes del feriado. El Dow llegó a caer más de 1,100 puntos al comienzo y luego se recuperó para cerrar con una suba de 0.33%. Datos de inflación más altos de lo esperado y nuevas propuestas de aranceles sumaron preocupación al inicio.',
+        'Los mercados de EE. UU. estuvieron cerrados por el Día de Acción de Gracias.',
+        'Media jornada: los mercados cerraron a la 1 p. m. Las acciones subieron porque los inversores volvieron a las acciones de IA que habían caído con fuerza. Las variaciones de abajo se miden desde el 25 de nov. El S&P 500 ganó 5.6% en la semana, su mejor semana desde abril de 2025.'
+      ],
+      events: [
+        { date: '12 nov', sub: 'un día antes del gráfico', title: 'Renunció el jefe de Nvidia', dir: 'Presión', metric: 'Nvidia −14%, luego recuperó cerca de la mitad',
+          line: 'El director ejecutivo Jensen Huang renunció y las dudas sobre el líder de la IA se extendieron a las acciones de IA en general.' },
+        { date: '16–17 nov', title: 'Dudas sobre el gasto en IA', dir: 'Presión', metric: 'Dow −848 puntos (17 nov)',
+          line: 'Los inversores dudaron de que el enorme gasto en IA vaya a dar resultado, y el aumento de precios avivó los temores de una suba de tasas.' },
+        { date: '19–20 nov', title: 'La racha de pérdidas se sigue desplomando', dir: 'Fuerte caída', metric: 'Nasdaq −5.28% (20 nov)',
+          line: 'Las preocupaciones por la IA se extendieron a casi todo el mercado y llevaron al Dow y al S&P 500 a una “corrección” (una caída de más de 10%).' },
+        { date: '23–27 nov', title: 'Vuelve el jefe de Nvidia', dir: 'Rebote', metric: 'Nvidia +31% (23 nov)',
+          line: 'El regreso de Huang llevó a los inversores de vuelta a las acciones de IA golpeadas, aunque el S&P 500 aún cerró por debajo del nivel del 13 de nov.' }
+      ],
+      spot: [
+        { name: 'Nvidia', badge: 'Mayor ganadora', fig: '+31.48%', figNote: 'el 23 de nov, su mejor día desde 2003',
+          text: 'Sumó unos $952 mil millones en valor en un solo día con el regreso de Huang. Devolvió 5.86% el 24 de nov.' },
+        { name: 'Fabricantes de chips', badge: 'Oscilaciones bruscas', fig: '−7.9%', figNote: 'índice de chips el 24 de nov',
+          text: 'El índice de chips cayó 5.3% el 16 de nov; Micron subió 19.0% el 23 de nov.' },
+        { name: 'Anthropic', badge: 'Bajo su precio inicial', fig: '$81.90', figNote: 'cierre del 24 de nov; precio de salida: $83',
+          text: 'Empezó a cotizar el 19 de nov, cayó por debajo de $83 el 24 de nov y luego subió casi 11% el 27 de nov.' },
+        { name: 'Grandes minoristas', badge: 'Ganadoras fuera de la IA', fig: '+19.7%', figNote: 'Abercrombie & Fitch, tras sus resultados',
+          text: 'Dollar Tree +11.2% y Dick’s +14.6% después de que las ganancias superaran las expectativas.' }
+      ],
+      refs: [
+        'La Nación (agencia AP): cómo cerraron los principales índices de EE. UU., jue 12 nov',
+        'La Nación (agencia AP): vie 13 nov',
+        'La Nación (agencia AP): lun 16 nov',
+        'La Nación (agencia AP): mar 17 nov',
+        'La Nación (agencia AP): mié 18 nov',
+        'La Nación (agencia AP): jue 19 nov',
+        'WFSB (AP): Otra jornada de derrumbe golpea a Wall Street, 17 nov',
+        'Herald Business: Dow baja 1.64%, S&P 500 baja 1.03%, Nasdaq baja 0.74%, 17 nov',
+        'Newcastle Herald (Reuters): Las acciones cierran al alza con repunte del S&P 500 y el Nasdaq, 11 nov',
+        'Stocktwits: S&P 500, Dow y Nasdaq cierran a la baja antes de los resultados de Nvidia y la salida a bolsa de Anthropic, 16 nov',
+        'Stocktwits: S&P 500, Nasdaq y Dow cierran a la baja mientras el debut de Anthropic no logra elevar la confianza, 19 nov',
+        'AOL: Wall Street protagoniza una gran recuperación en la semana acortada por Acción de Gracias',
+        'Zacks: Noticias del mercado bursátil del 17 de nov de 2026',
+        'JBizNews: Las acciones de EE. UU. cierran con fuerte alza en la sesión acortada del Viernes Negro (también lista los cierres del 20 nov)',
+        'Cbonds: valores de índices con fecha 20 de nov de 2026',
+        'FRED (Reserva Federal de St. Louis): cierres diarios del S&P 500',
+        'CNN: Las acciones de Nvidia se disparan más de 30% tras la reincorporación de Huang como director ejecutivo, 23 nov',
+        'MLQ.ai: El Nasdaq sube 6.5% en su mejor día desde abril de 2025, 23 nov',
+        'NBC News (Reuters): Nasdaq y S&P 500 cierran a la baja y ceden parte de las ganancias impulsadas por Nvidia, 24 nov',
+        'BNN Bloomberg (AP): Las caídas de Nvidia, Anthropic y otras acciones de IA arrastran al mercado de EE. UU., 24 nov',
+        'Capp Notes: Vistazo al cierre, martes 24 de nov',
+        'Capp Notes: Vistazo al cierre, miércoles 25 de nov',
+        'Yahoo Finance (Zacks): Noticias del mercado bursátil del 25 de nov de 2026',
+        'BNN Bloomberg (AP): Las acciones suben y cierran una semana errática, 27 nov',
+        'TradingKey: El Dow gana casi 600 puntos en media jornada; Anthropic sube casi 11%, 27 nov',
+        'The Glass Desk: Revisión semanal del mercado, 27 de nov de 2026'
+      ]
+    }
+  };
+  var lang = 'en';
+  function T() { return I18N[lang]; }
+  function U(k) { return I18N[lang].ui[k]; }
+
+  // Structure that never changes with language (numbers, colours, source numbers)
+  var IDX = [
+    { key: 'sp',  color: 'var(--s1)' },
+    { key: 'dow', color: 'var(--s2)' },
+    { key: 'nas', color: 'var(--s3)' }
+  ];
+  // Nov 12 closes, used only to work out the Nov 13 daily change
+  var PREV = [7592.40, 52297.09, 25366.09];
+  var DAYS = [
+    { n: 13, w: 'Fri', c: [7561.67, 52347.55, 25136.27] },
+    { n: 16, w: 'Mon', c: [7416.59, 51608.17, 24509.76] },
+    { n: 17, w: 'Tue', c: [7340.53, 50759.42, 24328.38] },
+    { n: 18, w: 'Wed', c: [7323.63, 50198.17, 24429.88] },
+    { n: 19, w: 'Thu', c: [7175.83, 49097.06, 23879.20] },
+    { n: 20, w: 'Fri', c: [6910.39, 48147.33, 22617.73] },
+    { n: 23, w: 'Mon', c: [7237.17, 49595.31, 24089.56] },
+    { n: 24, w: 'Tue', c: [7201.09, 50018.70, 23733.54] },
+    { n: 25, w: 'Wed', c: [7182.78, 50182.95, 23585.80] },
+    { n: 26, w: 'Thu', closed: true },
+    { n: 27, w: 'Fri', c: [7297.49, 50774.94, 24129.50] }
+  ];
+  var N = DAYS.length;
+  var BASE = DAYS[0].c;
+
+  // Sources (numbered like a reference list); URLs are language-independent
+  var REFS = [
+    ['La Nación (AP wire): how major U.S. indexes fared, Thu Nov 12', 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-11122026-nid12112026/'],
+    ['La Nación (AP wire): Fri Nov 13', 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-11132026-nid13112026/'],
+    ['La Nación (AP wire): Mon Nov 16', 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-11162026-nid16112026/'],
+    ['La Nación (AP wire): Tue Nov 17', 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-11172026-nid17112026/'],
+    ['La Nación (AP wire): Wed Nov 18', 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-wednesday-11182026-nid18112026/'],
+    ['La Nación (AP wire): Thu Nov 19', 'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-11192026-nid19112026/'],
+    ['WFSB (AP): Another wipeout hits Wall Street, Nov 17', 'https://www.wfsb.com/2026/11/17/another-wipeout-hits-wall-street-nvidia-other-jittery-ai-stocks-swing-lower/?outputType=amp'],
+    ['Herald Business: Dow down 1.64%, S&P 500 down 1.03%, Nasdaq down 0.74%, Nov 17', 'https://biz.heraldcorp.com/article/10940805'],
+    ['Newcastle Herald (Reuters): Stocks end higher as S&P 500, Nasdaq rally, Nov 11', 'https://www.newcastleherald.com.au/story/9390211/stocks-end-higher-as-sp-500-nasdaq-rally/'],
+    ['Stocktwits: S&P 500, Dow, Nasdaq end lower ahead of Nvidia earnings and Anthropic IPO, Nov 16', 'https://stocktwits.com/news-articles/markets/equity/s-and-p-500-dow-nasdaq-end-lower-as-investors-hold-back-ahead-of-nvidia-earnings-anthropic-ipo/cNbaf4PR9gk'],
+    ['Stocktwits: S&P 500, Nasdaq, Dow end lower as Anthropic debut fails to lift confidence, Nov 19', 'https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-dow-end-lower-as-anthropic-trading-debut-fails-to-provide-adequate-confidence/cNbio2mR90v'],
+    ['AOL: Wall Street stages major comeback during Thanksgiving-shortened trading week', 'https://www.aol.com/articles/wall-street-stages-major-comeback-020010000.html'],
+    ['Zacks: Stock Market News for Nov 17, 2026', 'https://www.zacks.com/stock/news/3031068/stock-market-news-for-nov-17-2026'],
+    ['JBizNews: U.S. stocks close sharply higher in shortened Black Friday session (also lists the Nov 20 closes)', 'https://jbiznews.com/u-s-stocks-close-sharply-higher-in-shortened-black-friday-session-and-post-big-weekly-gains-dow-jones-industrial-average-up-1-18-sp-500-up-1-60-nasdaq-composite-up-2-31/'],
+    ['Cbonds: index values dated Nov 20, 2026', 'https://cbonds.com/indexes/264/'],
+    ['FRED (St. Louis Fed): S&P 500 daily closes', 'https://fred.stlouisfed.org/series/sp500/index.html'],
+    ['CNN: Nvidia shares soar more than 30% after Huang reinstated as CEO, Nov 23', 'https://www.cnn.com/2026/11/23/markets/us-stocks-rebound-intl'],
+    ['MLQ.ai: Nasdaq jumps 6.5% in its best day since April 2025, Nov 23', 'https://mlq.ai/news/nasdaq-jumps-65-in-its-best-day-since-april-2025-as-nvidia-soars-31-on-huangs-return/'],
+    ['NBC News (Reuters): Nasdaq, S&P 500 close lower, giving up some Nvidia-fueled gains, Nov 24', 'https://www.nbcnews.com/business/markets/stocks-lower-after-nvidia-fueled-gains-rcna611211'],
+    ['BNN Bloomberg (AP): Drops for Nvidia, Anthropic and other AI stocks drag the U.S. market, Nov 24', 'https://www.bnnbloomberg.ca/investing/market-outlook/2026/11/24/tech-stocks-wane-a-day-after-a-huang-rally-as-anthropic-tumbles-below-its-initial-offering-price/'],
+    ['Capp Notes: Closing Look, Tuesday Nov 24', 'https://cappnotes.substack.com/p/closing-look-tuesday-november-24'],
+    ['Capp Notes: Closing Look, Wednesday Nov 25', 'https://cappnotes.substack.com/p/closing-look-wednesday-november-25'],
+    ['Yahoo Finance (Zacks): Stock Market News for Nov 25, 2026', 'https://finance.yahoo.com/markets/stocks/articles/stock-market-news-nov-25-090900237.html'],
+    ['BNN Bloomberg (AP): Stocks jump to close out an erratic week, Nov 27', 'https://www.bnnbloomberg.ca/markets/2026/11/27/stocks-jump-to-close-out-an-erratic-week-that-was-also-wall-streets-best-in-more-than-a-year/'],
+    ['TradingKey: Dow gains nearly 600 points in half-day session; Anthropic jumps nearly 11%, Nov 27', 'https://www.tradingkey.com/analysis/stocks/us-stocks/262325775-nasdaq-leads-black-friday-rally-dow-posts-best-week-since-2022-tradingkey'],
+    ['The Glass Desk: Weekly Market Review, Nov 27, 2026', 'https://theglassdesk.substack.com/p/weekly-market-review-nov-27-2026']
+  ];
+
+  var EV_META = [{ cites: [1] }, { cites: [3, 8, 9, 10] }, { cites: [6, 11, 12] }, { cites: [17, 19, 22, 24], up: true }];
+  var ICONS = {bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>', spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>', bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'};
+  var SP_META = [
+    { icon: 'bolt', c: 'a-violet', tone: 'pos', cites: [17, 19, 21] },
+    { icon: 'chip', c: 'a-amber', tone: 'neg', cites: [13, 18, 19] },
+    { icon: 'spark', c: 'a-sky', tone: '', cites: [11, 19, 25] },
+    { icon: 'bag', c: 'a-rose', tone: 'pos', cites: [23] }
+  ];
+
+  // Work out changes from the closes
+  var prevC = PREV, trading = [];
+  DAYS.forEach(function (day, i) {
+    if (day.closed) return;
+    day.since = day.c.map(function (v, k) { return (v / BASE[k] - 1) * 100; });
+    day.dchg = day.c.map(function (v, k) { return (v / prevC[k] - 1) * 100; });
+    prevC = day.c;
+    trading.push(i);
+  });
+  var last = DAYS[N - 1];
+
+  function fmt(v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function pct(v) { return (v < 0 ? '−' : v > 0 ? '+' : '') + Math.abs(v).toFixed(2) + '%'; }
+  function arrow(v) { return v < 0 ? '▼ ' : v > 0 ? '▲ ' : ''; }
+  function tone(v) { return v < 0 ? 'neg' : v > 0 ? 'pos' : 'zero'; }
+  function pill(v) { return '<span class="pct ' + tone(v) + '">' + arrow(v) + pct(v) + '</span>'; }
+  function txt(v) { return '<span class="tx-' + tone(v) + '">' + pct(v) + '</span>'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function dl(day) { return T().wd[day.w] + ', ' + T().date(day.n); }
+  function cites(a) {
+    return '<span class="cites">' + esc(U('srcLabel')) + ' ' + a.map(function (n) {
+      return '<a class="cite" href="#ref-' + n + '" data-ref="' + n + '" aria-label="' + esc(U('srcAria')) + ' ' + n + '">[' + n + ']</a>';
+    }).join(' ') + '</span>';
+  }
+  function $(id) { return document.getElementById(id); }
+
+  // ---------- Renderers (each reads the active language) ----------
+  function renderCards() {
+    var t = T();
+    $('cards').innerHTML = IDX.map(function (ix, k) {
+      var low = DAYS[5].c[k], lowPct = (low / BASE[k] - 1) * 100;
+      return '<article class="card">' +
+        '<div class="card-head"><span class="sw" style="background:' + ix.color + '"></span>' + esc(t.idx[k].name) + '</div>' +
+        '<div><div class="figure">' + fmt(last.c[k]) + '</div><div class="sub">' + esc(U('closeOn')) + '</div></div>' +
+        '<div class="chg">' + pill(last.since[k]) + ' <span class="sub">' + esc(U('since')) + ' (' + fmt(BASE[k]) + ')</span></div>' +
+        '<div class="sub">' + esc(U('lowA')) + fmt(low) + esc(U('lowB')) + txt(lowPct) + ')</div>' +
+        '</article>';
+    }).join('') +
+    '<article class="card guide"><div class="card-head">' + esc(U('guide')) + '</div>' +
+      IDX.map(function (ix, k) { return '<div class="gd"><span class="sw" style="background:' + ix.color + '"></span><span><strong>' + esc(t.idx[k].g) + '</strong> — ' + esc(t.idx[k].line) + '</span></div>'; }).join('') + '</article>';
+  }
+  function renderLegend() {
+    $('legend').innerHTML = IDX.map(function (ix, k) {
+      return '<span><i style="background:' + ix.color + '"></i>' + esc(T().idx[k].name) + ' <em>0% = ' + fmt(BASE[k]) + '</em></span>';
+    }).join('');
+  }
+  function renderEvents() {
+    $('events').innerHTML = T().events.map(function (e, i) {
+      var m = EV_META[i];
+      return '<li class="tl' + (m.up ? ' up' : '') + '"><div class="ev-date">' + esc(e.date) + (e.sub ? '<small>' + esc(e.sub) + '</small>' : '') + '</div>' +
+        '<div class="ev-body"><div class="ev-top"><h3>' + esc(e.title) + '</h3><span class="dir">' + (m.up ? '▲ ' : '▼ ') + esc(e.dir) + '</span></div>' +
+        '<span class="metric">' + esc(e.metric) + '</span><p>' + esc(e.line) + '</p>' + cites(m.cites) + '</div></li>';
+    }).join('');
+  }
+  function renderSpot() {
+    $('spot').innerHTML = T().spot.map(function (s, i) {
+      var m = SP_META[i];
+      return '<article class="spot-card" style="--c:var(--' + m.c + ')"><div class="spot-head"><span class="ico sm" style="--c:var(--' + m.c + ')" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICONS[m.icon] + '</svg></span><div class="spot-top"><h3>' + esc(s.name) + '</h3><span class="badge ' + m.tone + '">' + esc(s.badge) + '</span></div></div>' +
+        '<div><div class="spot-fig ' + m.tone + '">' + esc(s.fig) + '</div><div class="sub">' + esc(s.figNote) + '</div></div>' +
+        '<p style="font-size:13px;line-height:1.4">' + esc(s.text) + '</p>' + cites(m.cites) + '</article>';
+    }).join('');
+  }
+  function renderRefs() {
+    var titles = T().refs;
+    $('refs').innerHTML = REFS.map(function (r, i) {
+      return '<li id="ref-' + (i + 1) + '"><a href="' + r[1] + '" target="_blank" rel="noopener noreferrer">' + esc(titles ? titles[i] : r[0]) + '</a><span class="u">' + esc(r[1]) + '</span></li>';
+    }).join('');
+  }
+  var det = $('refs-details'), sum = $('refs-sum');
+  function sumText() { sum.textContent = U(det.open ? 'srcHide' : 'srcShow').replace('{n}', REFS.length); }
+  det.addEventListener('toggle', sumText);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.cite'); if (!a) return;
+    e.preventDefault();
+    det.open = true;
+    var li = $('ref-' + a.getAttribute('data-ref'));
+    if (li) {
+      li.scrollIntoView({ block: 'center' });
+      li.classList.add('flash'); setTimeout(function () { li.classList.remove('flash'); }, 1600);
+    }
+  });
+
+  // State
+  var pinned = 5, hover = null;
+  function sel() { return hover !== null ? hover : pinned; }
+
+  // Chips
+  var chipsEl = $('chips');
+  function renderChips() {
+    chipsEl.innerHTML = DAYS.map(function (day, i) {
+      return '<button type="button" class="chip' + (day.closed ? ' off' : '') + '" data-i="' + i + '" aria-pressed="' + (i === pinned ? 'true' : 'false') + '">' +
+        day.n + '<small>' + esc(day.closed ? U('closed') : T().wd[day.w]) + '</small></button>';
+    }).join('');
+  }
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    pinned = +b.getAttribute('data-i'); hover = null; update();
+  });
+
+  // Day card
+  function renderDetail() {
+    var i = sel(), day = DAYS[i], el = $('detail'), t = T();
+    var head = '<div class="detail-head"><h3>' + esc(dl(day)) + '</h3>' +
+      '<span class="tag">' + esc(day.closed ? U('tagClosed') : (i === N - 1 ? U('tagHalf') : U('tagClose'))) + '</span></div>' +
+      '<p class="note">' + esc(t.notes[i]) + '</p>';
+    if (day.closed) { el.innerHTML = head; return; }
+    var rows = IDX.map(function (ix, k) {
+      return '<tr><td class="nm"><span class="sw" style="background:' + ix.color + '"></span><span class="full">' + esc(t.idx[k].name) + '</span><span class="short">' + esc(t.idx[k].short) + '</span></td>' +
+        '<td>' + fmt(day.c[k]) + '</td>' +
+        '<td>' + pill(day.dchg[k]) + '</td>' +
+        '<td>' + (i === 0 ? '—' : pill(day.since[k])) + '</td></tr>';
+    }).join('');
+    el.innerHTML = head + '<div class="scroll"><table><thead><tr><th>' + esc(U('thIndex')) + '</th><th>' + esc(U('thClose')) + '</th><th>' + esc(U('thDay')) + '</th><th>' + esc(U('thSince')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  // Chart
+  var geo = null;
+  function draw() {
+    var box = $('chart'), t = T();
+    var W = Math.max(300, box.clientWidth);
+    var H = 150;
+    var m = { l: 42, r: W < 520 ? 56 : 64, t: 8, b: 20 };
+    var ymin = -11, ymax = 1;
+    function y(v) { return m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b); }
+    var pad = 8, step = (W - m.l - m.r - 2 * pad) / (N - 1);
+    function x(i) { return m.l + pad + i * step; }
+    geo = { x0: m.l + pad, step: step };
+    var s = sel(), out = [];
+    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(U('chartAria')) + '">');
+    out.push('<rect x="' + (x(9) - step / 2) + '" y="' + m.t + '" width="' + step + '" height="' + (H - m.t - m.b) + '" style="fill:var(--grid)" opacity="' + (s === 9 ? 1 : 0.55) + '"/>');
+    out.push('<text x="' + x(9) + '" y="' + (m.t + 11) + '" text-anchor="middle">' + esc(U('closed')) + '</text>');
+    for (var tk = 0; tk >= -10; tk -= 2) {
+      out.push('<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(tk) + '" y2="' + y(tk) + '" style="stroke:' + (tk === 0 ? 'var(--axis)' : 'var(--grid)') + '" stroke-width="1"/>');
+      out.push('<text x="' + (m.l - 8) + '" y="' + (y(tk) + 4) + '" text-anchor="end">' + (tk === 0 ? '0%' : '−' + Math.abs(tk) + '%') + '</text>');
+    }
+    DAYS.forEach(function (day, i) {
+      out.push('<text class="' + (i === s ? 'sel' : '') + '" x="' + x(i) + '" y="' + (H - 7) + '" text-anchor="middle">' + day.n + '</text>');
+    });
+    out.push('<line x1="' + x(s) + '" x2="' + x(s) + '" y1="' + m.t + '" y2="' + (H - m.b) + '" style="stroke:var(--axis)" stroke-width="1"/>');
+    IDX.forEach(function (ix, k) {
+      var d = trading.map(function (i, j) { return (j ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(DAYS[i].since[k]).toFixed(1); }).join('');
+      out.push('<path d="' + d + '" fill="none" style="stroke:' + ix.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+    });
+    var ends = IDX.map(function (ix, k) { return { k: k, y: y(last.since[k]) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 14) ends[j].y = ends[j - 1].y + 14;
+    ends.forEach(function (e) {
+      out.push('<text class="lbl" x="' + (x(N - 1) + 10) + '" y="' + (e.y + 4) + '">' + esc(t.idx[e.k].short) + '</text>');
+    });
+    if (!DAYS[s].closed) {
+      IDX.forEach(function (ix, k) {
+        out.push('<circle cx="' + x(s) + '" cy="' + y(DAYS[s].since[k]) + '" r="5" style="fill:' + ix.color + ';stroke:var(--surface)" stroke-width="2"/>');
+      });
+    }
+    out.push('</svg>');
+    box.innerHTML = out.join('');
+  }
+
+  function slotAt(clientX) {
+    var r = $('chart').getBoundingClientRect();
+    var i = Math.round((clientX - r.left - geo.x0) / geo.step);
+    return Math.max(0, Math.min(N - 1, i));
+  }
+  var chartEl = $('chart');
+  chartEl.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var i = slotAt(e.clientX);
+    if (i !== hover) { hover = i; update(); }
+  });
+  chartEl.addEventListener('pointerleave', function () { if (hover !== null) { hover = null; update(); } });
+  chartEl.addEventListener('click', function (e) { pinned = slotAt(e.clientX); hover = null; update(); });
+
+  // Full table with weekdays and weekend rows
+  function renderTable() {
+    function wk(label) { return '<tr class="muted"><td colspan="4">' + esc(label) + ' · ' + esc(U('weekend')) + '</td></tr>'; }
+    var rows = DAYS.map(function (day, i) {
+      var r;
+      if (day.closed) r = '<tr class="muted"><td colspan="4">' + esc(dl(day)) + ' · ' + esc(U('thanks')) + '</td></tr>';
+      else r = '<tr><th>' + esc(dl(day)) + '</th>' + day.c.map(function (v) { return '<td>' + fmt(v) + '</td>'; }).join('') + '</tr>';
+      if (i === 0) r += wk(U('wk1'));
+      if (i === 5) r += wk(U('wk2'));
+      return r;
+    }).join('');
+    var tot = '<tr><th>' + esc(U('total')) + '</th>' + last.since.map(function (v) { return '<td>' + pill(v) + '</td>'; }).join('') + '</tr>';
+    $('alltable').innerHTML =
+      '<thead><tr><th>' + esc(U('thDate')) + '</th><th>S&amp;P 500</th><th>Dow Jones</th><th>Nasdaq</th></tr></thead><tbody>' + rows + tot + '</tbody>';
+  }
+
+  function update() {
+    Array.prototype.forEach.call(chipsEl.children, function (b, i) { b.setAttribute('aria-pressed', i === pinned ? 'true' : 'false'); });
+    draw(); renderDetail();
+  }
+
+  // ---------- Language ----------
+  var lgEn = $('lg-en'), lgEs = $('lg-es');
+  function applyStatic() {
+    var ui = T().ui;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (el) { var v = ui[el.getAttribute('data-i')]; if (v != null) el.textContent = v; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ih]'), function (el) { var v = ui[el.getAttribute('data-ih')]; if (v != null) el.innerHTML = v; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ia]'), function (el) { var v = ui[el.getAttribute('data-ia')]; if (v != null) el.setAttribute('aria-label', v); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-it]'), function (el) { var v = ui[el.getAttribute('data-it')]; if (v != null) el.setAttribute('title', v); });
+    document.title = T().title;
+    document.documentElement.setAttribute('lang', lang);
+  }
+  function setLang(l, save) {
+    lang = l;
+    applyStatic();
+    renderCards(); renderLegend(); renderEvents(); renderSpot(); renderRefs(); renderChips(); renderTable();
+    sumText(); update();
+    lgEn.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+    lgEs.setAttribute('aria-pressed', l === 'es' ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('ws-lang', l); } catch (e) {} }
+  }
+  lgEn.addEventListener('click', function () { if (lang !== 'en') setLang('en', true); });
+  lgEs.addEventListener('click', function () { if (lang !== 'es') setLang('es', true); });
+  var savedLang = null; try { savedLang = localStorage.getItem('ws-lang'); } catch (e) {}
+  setLang(savedLang === 'es' ? 'es' : 'en', false);
+  if (window.ResizeObserver) new ResizeObserver(function () { draw(); }).observe(chartEl);
+  else window.addEventListener('resize', draw);
+})();
+</script>
+
+</body></html>
