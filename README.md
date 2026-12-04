@@ -23,4 +23,4 @@ Read it live at https://wallstreet-news-nov-26.netlify.app/
 
 ## Disclaimer
 
-This is a personal project built with Claude to address an open-ended job interview assignment. It is intended for educational purposes only, does not constitute financial advice, and was not coded by hand.
+This is a personal project built with Claude to address an open-ended job interview assignment. It is intended for educational purposes only and it does not constitute financial advice.
